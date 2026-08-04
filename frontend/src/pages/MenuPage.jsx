@@ -27,7 +27,7 @@ export default function MenuPage() {
             Delicious Food, Delivered Fresh To Your Door
           </h1>
           <p className="text-text-muted text-base sm:text-lg">
-            Choose from our chef-crafted menu items below and track your order in real-time.
+            Choose from our chef-crafted menu items below and track your order.
           </p>
         </div>
       </header>

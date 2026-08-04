@@ -11,7 +11,7 @@ export default function App() {
   return (
     <CartProvider>
       <BrowserRouter>
-        <div className="app-container min-h-screen bg-bg text-text pt-16">
+        <div className="app-container min-h-screen bg-bg text-text">
           <Navbar />
           <CartSidebar />
           <Routes>

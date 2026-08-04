@@ -10,7 +10,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="navbar-logo" aria-label="FoodFlow Home">
           <span className="logo-icon">🍔</span>
-          <span className="logo-text">FoodFlow</span>
+          <span className="logo-text">FoodFlows</span>
         </Link>
 
         <div className="navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>

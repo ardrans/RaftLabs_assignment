@@ -16,7 +16,7 @@ export default function OrderStatusTracker({ status, connected = true }) {
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
         <div>
           <h2 className="text-xl font-bold">Order Progress</h2>
-          <p className="text-xs text-text-muted mt-1">Real-time status updates via WebSocket</p>
+          <p className="text-xs text-text-muted mt-1">Track your order</p>
         </div>
         <div className="flex items-center gap-2">
           <span className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-success animate-pulse' : 'bg-warning'}`} />

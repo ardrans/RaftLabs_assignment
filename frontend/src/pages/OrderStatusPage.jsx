@@ -59,7 +59,7 @@ export default function OrderStatusPage() {
   return (
     <div className="page container">
       <div className="max-w-4xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="page-header-row flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="badge badge-primary">Order ID</span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../hooks/useCart';
 import axiosClient from '../api/axiosClient';
 
@@ -90,7 +90,12 @@ export default function CheckoutPage() {
   return (
     <div className="page container">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-extrabold mb-6">Checkout</h1>
+        <div className="page-header-row flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h1 className="text-2xl sm:text-3xl font-extrabold">Checkout</h1>
+          <Link to="/" className="btn btn-ghost btn-sm self-start sm:self-auto">
+            ← Back to Menu
+          </Link>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Form */}
@@ -176,7 +181,7 @@ export default function CheckoutPage() {
 
           {/* Order Summary */}
           <div className="md:col-span-5">
-            <div className="card p-6 sticky top-24">
+            <div className="card p-6 sticky top-[130px]">
               <h2 className="text-xl font-bold mb-4 pb-3 border-b border-border">Order Summary</h2>
 
               <div className="divide-y divide-border mb-4 max-h-[300px] overflow-y-auto pr-1">
