@@ -40,7 +40,7 @@ const errorHandler = (err, req, res, _next) => {
   const statusCode = err.statusCode || err.status || 500;
   const message = err.message || 'Internal server error';
 
-  if (process.env.NODE_ENV !== 'production') {
+  if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test') {
     // eslint-disable-next-line no-console
     console.error(`[Error] ${statusCode} — ${message}`, err.stack);
   }

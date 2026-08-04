@@ -12,7 +12,12 @@ const globalForPrisma = global;
 const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
-    log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+    log:
+      process.env.NODE_ENV === 'development'
+        ? ['warn', 'error']
+        : process.env.NODE_ENV === 'test'
+          ? [] // Silent in tests — intentional errors don't pollute test output
+          : ['error'],
   });
 
 if (process.env.NODE_ENV !== 'production') {

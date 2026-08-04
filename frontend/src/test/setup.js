@@ -30,6 +30,11 @@ console.error = (...args) => {
 };
 
 // Clean up after each test
+beforeEach(() => {
+  localStorage.clear();
+});
+
 afterEach(() => {
   vi.clearAllMocks();
 });
+

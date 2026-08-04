@@ -1,23 +1,24 @@
 /**
- * Jest Global Setup — runs once before all test suites
- * Creates the test database and runs Prisma migrations against it.
+ * Jest Global Setup — runs once before all test suites in a separate process.
+ *
+ * Strategy: Migrations are already applied via `npm run migrate`.
+ * This setup simply verifies the DB connection is reachable before
+ * the test suite runs, failing fast with a clear message if not.
  */
 
-const { execSync } = require('child_process');
+const { PrismaClient } = require('@prisma/client');
+require('dotenv').config();
 
 module.exports = async () => {
-  // Point Prisma at the test DB
-  process.env.DATABASE_URL = process.env.DATABASE_URL_TEST || process.env.DATABASE_URL;
-
+  const prisma = new PrismaClient();
   try {
-    // Run migrations on the test database
-    execSync('npx prisma migrate deploy', {
-      stdio: 'inherit',
-      env: { ...process.env },
-    });
-    console.log('\n✅ Test database migrations applied\n');
-  } catch (error) {
-    console.error('❌ Failed to apply test migrations:', error.message);
-    throw error;
+    await prisma.$connect();
+    console.log('\n✅ Database connection verified — Jest starting\n');
+  } catch (err) {
+    console.error('\n❌ Could not connect to database:', err.message);
+    console.error('   Make sure DATABASE_URL in .env is correct and PostgreSQL is running.\n');
+    throw err;
+  } finally {
+    await prisma.$disconnect();
   }
 };
